@@ -295,6 +295,17 @@ main{position:relative;z-index:1}
 @media(max-width:1000px){.bwg{grid-template-columns:repeat(2,minmax(0,1fr))}.bw.w{grid-column:span 2}}
 @media(max-width:560px){.bwg{grid-template-columns:minmax(0,1fr)}.bw.w{grid-column:auto}}
 nav.main a{white-space:nowrap}
+/* responsive polish */
+@media(min-width:600px) and (max-width:900px){.viz{aspect-ratio:1.6}}
+@media(min-width:600px) and (max-width:860px){.about{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}}
+@media(max-width:599px){.portrait{max-width:420px;margin-inline:auto;width:100%}}
+@media(min-width:640px) and (max-width:900px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:700px) and (max-width:900px){.rsg{grid-template-columns:repeat(3,minmax(0,1fr))}.rc{padding:20px}.rc h3{font-size:19px}}
+@media(max-width:380px){.btn{padding-inline:16px}.ctas{gap:10px}}
+@media(max-width:600px){#intro .skip{top:max(3vw,14px);bottom:auto}#intro .ilog{font-size:12px}}
+.rc .btn{white-space:nowrap}
+@media(min-width:700px) and (max-width:900px){.rc .btn{padding-inline:14px;font-size:14px}}
+@media(min-width:600px) and (max-width:900px){.ph{max-width:520px}}
 .off{opacity:.55;pointer-events:none}
 </style>
 </head>
