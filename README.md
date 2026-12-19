@@ -7,3 +7,7 @@ Personal portfolio of Visist Tallam, AI & Data Engineer.
 - Resume Tailor (paste a JD, get a tailored one-page resume): `/tailor/`. Master resume data lives in `tailor/data.js`.
 
 Plain HTML, CSS and JavaScript, no build step. Light and dark mode, 11 languages.
+
+## License
+
+All rights reserved. See [LICENSE](LICENSE). No reuse of the code, design, text or images without written permission.
