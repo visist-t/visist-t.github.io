@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume Tailor · Visist Tallam</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@300;400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fc,#0b1726);--card:light-dark(#ffffff,#13283f);--bg2:light-dark(#eef4fa,#0f2135);
+--ink:light-dark(#10223a,#eaf4fc);--mute:light-dark(#4a5d75,#9fb4c9);--line:light-dark(#d6e6f2,#21405f);
+--sky:#4fb3e8;--skyd:light-dark(#1f7fb8,#7fcaf2);--org:#ff7a1a;--orgd:light-dark(#d95c00,#ff9a4d);
+--good:light-dark(#127a4a,#5fd49a);--goodbg:light-dark(#e3f6ec,#133a2a);--bad:light-dark(#a8481a,#ffab7a);--badbg:light-dark(#fff0e6,#3a2416);
+--fs:"Inter",system-ui,sans-serif;--fd:"Outfit",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--fs)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px;border-radius:6px}
+a{color:inherit}
+body>header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:12px;height:62px;padding-inline:max(3vw,14px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 18px var(--fd)}
+.mark{width:36px;height:36px;border-radius:10px;background:#0b1726;border:1px solid #21405f;color:#fff;display:grid;place-items:center;font:700 14px var(--fd);position:relative;overflow:hidden}
+.mark::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--sky),var(--org))}
+.logo small{font:500 13px var(--fs);color:var(--mute);display:block;margin-top:-2px}
+.sp{flex:1}
+.ib{height:40px;min-width:40px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0 12px;text-decoration:none;font-weight:500}
+.ib svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:13px;font-weight:600;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn svg{width:18px;height:18px}
+.btn:hover{transform:translateY(-1px)}
+.pri{background:var(--org);color:#1a0d00;box-shadow:0 10px 26px -12px color-mix(in srgb,var(--org) 85%,transparent)}
+.sec{background:var(--card);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.6;cursor:progress;transform:none}
+
+main{display:grid;grid-template-columns:minmax(330px,420px) 1fr;gap:24px;padding:22px max(3vw,14px) 60px;align-items:start}
+.panel{position:sticky;top:80px;max-height:calc(100dvh - 96px);overflow:auto;display:grid;gap:14px;padding-right:4px;scrollbar-width:thin}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px}
+.card h2{font:600 16px var(--fd);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.step{width:24px;height:24px;border-radius:8px;background:var(--bg2);color:var(--skyd);display:grid;place-items:center;font:700 13px var(--fd)}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:10px 0 5px}
+input[type=text],input[type=password],select,textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:11px;padding:9px 11px}
+textarea{min-height:190px;resize:vertical;line-height:1.45}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 6px;font-weight:600;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.12)}
+.hint{font-size:12.5px;color:var(--mute);margin-top:6px}
+.hint a{color:var(--skyd)}
+.ai{display:none}
+.ai.on{display:block}
+.act{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
+.score{display:flex;gap:14px;align-items:center}
+.ring{--p:0;width:78px;height:78px;border-radius:50%;background:conic-gradient(var(--org) calc(var(--p)*1%),var(--bg2) 0);display:grid;place-items:center;flex:none}
+.ring b{width:62px;height:62px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 20px var(--fd)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12.5px;padding:4px 9px;border-radius:999px;border:1px solid transparent;font-weight:500}
+.chip.ok{background:var(--goodbg);color:var(--good)}
+.chip.no{background:var(--badbg);color:var(--bad);cursor:pointer;border-color:color-mix(in srgb,var(--bad) 30%,transparent)}
+.chip.no:hover{border-color:var(--bad)}
+.chip.no::before{content:"+ "}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.ck input{width:17px;height:17px;accent-color:var(--org)}
+.sw{display:flex;gap:8px;margin-top:4px}
+.sw button{width:28px;height:28px;border-radius:50%;border:2px solid var(--card);outline:1.5px solid var(--line);cursor:pointer}
+.sw button[aria-pressed=true]{outline:2.5px solid var(--ink)}
+.status{font-size:13.5px;padding:9px 12px;border-radius:11px;background:var(--bg2);display:none}
+.status.on{display:block}
+.status.err{background:var(--badbg);color:var(--bad)}
+
+/* preview */
+.stage{display:grid;justify-items:center;gap:10px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;width:min(100%,820px)}
+.pill{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.pill.warn{color:var(--bad);border-color:var(--bad)}
+.zoom{width:min(100%,820px)}
+.page{--ac:#1f6fb2;width:210mm;min-height:297mm;background:#fff;color:#1b2430;margin:0 auto;box-shadow:0 18px 50px -20px rgb(0 0 0/.35),0 0 0 1px rgb(0 0 0/.05);padding:11mm 13mm 10mm;font:9.2pt/1.34 "Inter",Arial,sans-serif;transform-origin:top left;position:relative}
+.page [contenteditable]:hover{background:rgb(79 179 232/.08);border-radius:3px}
+.page [contenteditable]:focus{outline:1.5px dashed var(--sky);outline-offset:1px;background:rgb(79 179 232/.06)}
+.r-name{font:700 23pt/1.05 "Outfit",Arial,sans-serif;letter-spacing:-.01em;color:#0f1a26;margin:0}
+.r-contact{line-height:1.45}
+.r-head{font:600 11.5pt/1.3 "Outfit",Arial,sans-serif;color:var(--ac);margin-top:3px}
+.r-contact{margin-top:5px;font-size:8.5pt;color:#3d4957;display:flex;flex-wrap:wrap;gap:2px 0}
+.r-contact span+span::before{content:"|";margin:0 5px;color:#b3bcc7}
+.r-contact a{text-decoration:none;color:inherit}
+.r-sec{margin-top:9px}
+.r-sec h3{font:700 9.6pt/1 "Outfit",Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ac);margin:0 0 5px;padding-bottom:3px;border-bottom:1.3px solid color-mix(in srgb,var(--ac) 55%,#fff)}
+.r-sum{margin:0;text-align:justify;hyphens:auto}
+.r-skills{display:grid;gap:2px}
+.r-skills div b{font-weight:600;color:#0f1a26}
+.r-item{margin-top:6px;position:relative}
+.r-item:first-of-type{margin-top:0}
+.r-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.r-top b{font-weight:600;color:#0f1a26;font-size:10pt}
+.r-top .d{font-size:8.8pt;color:#4a5563;white-space:nowrap;font-weight:500}
+.r-sub{font-size:9pt;color:#3d4957;font-style:italic}
+.r-item ul{margin:2px 0 0;padding-left:14px}
+.r-item li{margin:1px 0;padding-left:2px}
+.r-item li::marker{color:var(--ac)}
+.r-org{font-weight:400;color:#3d4957;font-style:italic}
+.r-tech{font-size:8.8pt;color:#4a5563;font-weight:400}
+.r-inl{margin:0}.r-inl i{font-style:normal;color:#9aa5b1}
+.r-edu+.r-edu{margin-top:2px}
+.r-list{margin:0;padding-left:14px}
+.r-list li{margin:1px 0}
+.hl{background:rgb(255 122 26/.16);border-radius:2px;box-shadow:0 0 0 1px rgb(255 122 26/.16)}
+.nohl .hl{background:none;box-shadow:none}
+.hide-btn{position:absolute;right:-30px;top:0;width:22px;height:22px;border-radius:6px;border:1px solid #d6dde5;background:#fff;color:#69788a;cursor:pointer;opacity:0;font-size:13px;line-height:1;display:grid;place-items:center}
+.r-item:hover .hide-btn,.r-sec:hover>.hide-btn{opacity:1}
+.r-sec{position:relative}
+.r-sec>.hide-btn{top:-2px}
+/* classic template */
+.page.classic{font-family:"Source Serif 4",Georgia,serif;font-size:10pt}
+.page.classic .r-name{font-family:"Source Serif 4",Georgia,serif;text-align:center;font-size:22pt;letter-spacing:.02em}
+.page.classic .r-head{text-align:center;font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:#333}
+.page.classic .r-contact{justify-content:center}
+.page.classic .r-sec h3{font-family:"Source Serif 4",Georgia,serif;color:#111;border-bottom-color:#111;letter-spacing:.12em}
+.page.classic .r-item li::marker{color:#333}
+/* modern template: accent band */
+.page.modern::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 40%,#fff))}
+.empty{color:var(--mute);text-align:center;padding:20px}
+.pagebreak{position:absolute;left:-8px;right:-8px;top:297mm;border-top:2px dashed #e07a3a;pointer-events:none}
+.pagebreak span{position:absolute;right:0;top:-20px;background:#e07a3a;color:#fff;font:600 10px var(--fs);padding:2px 6px;border-radius:5px}
+
+/* template gallery */
+.gallery{width:min(100%,820px);display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.tcard{flex:none;width:112px;border:0;background:none;padding:0;cursor:pointer;text-align:center;scroll-snap-align:start}
+.tthumb{width:112px;height:158px;border-radius:10px;overflow:hidden;background:#fff;border:2px solid var(--line);position:relative;transition:transform .2s,border-color .2s,box-shadow .2s}
+.tthumb .page{position:absolute;left:0;top:0;text-align:left;transform-origin:0 0;box-shadow:none;pointer-events:none}
+.tcard:hover .tthumb{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgb(0 0 0/.5)}
+.tcard[aria-checked=true] .tthumb{border-color:var(--org);box-shadow:0 0 0 3px color-mix(in srgb,var(--org) 30%,transparent)}
+.tcard span{display:block;font:600 13px var(--fd);margin-top:6px}
+.tcard small{display:block;font-size:11.5px;color:var(--mute);line-height:1.2}
+.tthumb .hide-btn,.tthumb .pagebreak{display:none!important}
+
+/* shared header wrapper */
+.r-hdr{position:relative}
+
+/* executive: dark band header */
+.page.executive{padding-top:0}
+.executive .r-hdr{margin:0 -13mm 9px;padding:9mm 13mm 6mm;background:color-mix(in srgb,var(--ac) 28%,#0a1420);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.executive .r-name{color:#fff;font-size:25pt}
+.executive .r-head{color:color-mix(in srgb,var(--ac) 40%,#fff)}
+.executive .r-contact{color:#d6e0ea}.executive .r-contact span+span::before{color:#6c8098}
+.executive .r-sec h3{border:0;display:flex;align-items:center;gap:7px;color:color-mix(in srgb,var(--ac) 28%,#0a1420)}
+.executive .r-sec h3::before{content:"";width:8px;height:8px;background:var(--ac);border-radius:2px;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.executive .r-sec h3::after{content:"";flex:1;height:1px;background:#d5dce6}
+.executive .r-top .d{color:var(--ac);font-weight:600}
+
+/* minimal */
+.page.minimal{font-family:"Manrope","Inter",Arial,sans-serif;padding-top:13mm}
+.minimal .r-name{font:300 29pt/1 "Manrope",Arial,sans-serif;letter-spacing:-.03em;color:#111}
+.minimal .r-name::after{content:".";color:var(--ac);font-weight:700}
+.minimal .r-head{font:600 8.6pt "Manrope",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#6b7280;margin-top:7px}
+.minimal .r-contact{color:#6b7280}
+.minimal .r-sec{margin-top:11px}
+.minimal .r-sec h3{font:700 7.8pt "Manrope",Arial,sans-serif;letter-spacing:.26em;color:#111;border:0;padding:0;margin-bottom:6px}
+.minimal .r-sec h3::before{content:"";display:inline-block;width:16px;height:2px;background:var(--ac);vertical-align:middle;margin-right:8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.minimal .r-item li::marker{color:#9ca3af}
+.minimal .r-top b,.minimal .r-skills b{color:#111}
+
+/* elegant: serif, centred */
+.page.elegant{font-family:"Source Serif 4",Georgia,serif;font-size:9.9pt}
+.elegant .r-hdr{text-align:center}
+.elegant .r-name{font:500 27pt/1.05 "Playfair Display",Georgia,serif;letter-spacing:.01em}
+.elegant .r-head{font:italic 400 11.5pt "Source Serif 4",Georgia,serif;color:var(--ac)}
+.elegant .r-contact{justify-content:center;font-family:"Inter",Arial,sans-serif;font-size:8.3pt}
+.elegant .r-sec h3{font:700 10pt "Playfair Display",Georgia,serif;letter-spacing:.14em;color:#1b2430;border:0;display:flex;align-items:center;gap:10px;text-transform:uppercase}
+.elegant .r-sec h3::before,.elegant .r-sec h3::after{content:"";flex:1;height:0;border-top:1px solid var(--ac);border-bottom:1px solid var(--ac);padding-top:1.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.elegant .r-top b{font-size:10.3pt}
+.elegant .r-item li::marker{color:var(--ac)}
+
+/* timeline */
+.timeline .r-sec h3{display:inline-block;border:0;padding:4px 9px 3px;border-radius:5px;background:color-mix(in srgb,var(--ac) 13%,#fff);margin-bottom:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.timeline [data-sec=experience] .r-item,.timeline [data-sec=projects] .r-item{padding-left:15px;border-left:1.5px solid color-mix(in srgb,var(--ac) 35%,#fff);margin-left:4px;padding-bottom:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.timeline [data-sec=experience] .r-item::before,.timeline [data-sec=projects] .r-item::before{content:"";position:absolute;left:-5px;top:4px;width:8.5px;height:8.5px;border-radius:50%;background:#fff;border:2px solid var(--ac);box-sizing:border-box}
+.timeline [data-sec=experience] .r-item:first-of-type::before{background:var(--ac)}
+.timeline .r-item+.r-item{margin-top:0;padding-top:5px}
+.timeline .r-item+.r-item::before{top:9px!important}
+.timeline .r-top .d{color:var(--ac);font-weight:600}
+.timeline .r-hdr{border-left:4px solid var(--ac);padding-left:10px}
+
+/* bold */
+.bold .r-name{font:800 31pt/1 "Outfit",Arial,sans-serif;color:var(--ac);letter-spacing:-.02em}
+.bold .r-head{color:#1b2430;font-size:12pt}
+.bold .r-hdr{padding-bottom:8px;border-bottom:3px solid #1b2430}
+.bold .r-sec h3{display:inline-block;border:0;background:var(--ac);color:#fff;padding:4px 10px 3px;border-radius:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bold .r-top b{color:var(--ac)}
+
+/* sidebar headings */
+.sidebar .r-sec{display:grid;grid-template-columns:29mm 1fr;column-gap:5mm;border-top:1px solid #e3e8ee;padding-top:6px;margin-top:7px}
+.sidebar .r-sec>h3{grid-column:1;grid-row:1/span 30;border:0;padding:1px 0 0;font-size:8.6pt;color:var(--ac);align-self:start}
+.sidebar .r-sec>*:not(h3){grid-column:2}
+.sidebar .r-hdr{display:grid;grid-template-columns:29mm 1fr;column-gap:5mm;margin-bottom:4px}
+.sidebar .r-hdr::before{content:"VT";display:grid;place-items:center;color:#fff;font:700 20pt "Outfit",Arial,sans-serif;letter-spacing:.04em;grid-row:1/span 3;width:100%;height:100%;min-height:50px;border-radius:6px;background:linear-gradient(160deg,var(--ac),color-mix(in srgb,var(--ac) 45%,#fff));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sidebar .r-hdr>*{grid-column:2}
+
+/* tech */
+.tech .r-name{font:600 22pt/1.1 "JetBrains Mono",monospace;letter-spacing:-.02em}
+.tech .r-head{font:400 10pt "JetBrains Mono",monospace;color:var(--ac)}
+.tech .r-head::before{content:"> "}
+.tech .r-contact{font-family:"JetBrains Mono",monospace;font-size:7.9pt}
+.tech .r-sec h3{font:600 9pt "JetBrains Mono",monospace;text-transform:lowercase;letter-spacing:0;border-bottom:1px dashed color-mix(in srgb,var(--ac) 60%,#fff)}
+.tech .r-sec h3::before{content:"// ";color:#9aa5b1}
+.tech .r-top .d,.tech .r-tech{font-family:"JetBrains Mono",monospace;font-size:7.9pt}
+.tech .r-item li::marker{content:"▹ ";color:var(--ac)}
+.tech .r-skills b{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:8.6pt;color:var(--ac)}
+
+/* corporate: split header */
+.corporate .r-hdr{display:grid;grid-template-columns:1fr auto;column-gap:10mm;align-items:end;padding-bottom:7px;border-bottom:2.5px solid var(--ac)}
+.corporate .r-name,.corporate .r-head{grid-column:1}
+.corporate .r-contact{grid-column:2;grid-row:1/span 2;flex-direction:column;align-items:flex-end;margin:0;gap:1px;text-align:right}
+.corporate .r-contact span+span::before{content:none}
+.corporate .r-sec h3{color:#111;border-bottom:1px solid #cfd6de;font-size:9.4pt;letter-spacing:.06em}
+.corporate .r-sec h3::first-letter{color:var(--ac)}
+.corporate .r-top b{color:#111}
+
+@media (max-width:560px){.logo small,.ib span{display:none}}
+@media (max-width:980px){main{grid-template-columns:1fr}.panel{position:static;max-height:none;overflow:visible}}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff!important}
+  body>header,.panel,.bar,.gallery,.hide-btn,.pagebreak{display:none!important}
+  main{display:block;padding:0}
+  .zoom{width:auto;height:auto!important}
+  .page{box-shadow:none;transform:none!important;margin:0;min-height:auto}
+  .hl{background:none!important;box-shadow:none!important}
+  .r-item,.r-skills div{break-inside:avoid}
+  .r-sec h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <a class="logo" href="../"><span class="mark">VT</span><span>Resume Tailor<small>Paste a job description, get a matching resume</small></span></a>
+    <span class="sp"></span>
+    <a class="ib" href="../" title="Back to portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Portfolio</span></a>
+    <button class="ib" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <aside class="panel">
+    <section class="card">
+      <h2><span class="step">1</span>Job description</h2>
+      <div class="row">
+        <div><label class="f" for="role">Role title</label><input type="text" id="role" placeholder="Auto-detected"></div>
+        <div><label class="f" for="company">Company</label><input type="text" id="company" placeholder="Optional"></div>
+      </div>
+      <label class="f" for="jd">Paste the full JD</label>
+      <textarea id="jd" placeholder="Paste the job description here: responsibilities, requirements, nice-to-haves…"></textarea>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span>How to tailor</h2>
+      <div class="seg" role="group" aria-label="Tailoring mode">
+        <button id="m-kw" aria-pressed="true">Keyword match · free</button>
+        <button id="m-ai" aria-pressed="false">AI rewrite · your key</button>
+      </div>
+      <p class="hint" id="m-hint">Reorders your skills, bullets and projects so the best matches to the JD come first, and writes a role-focused summary. Uses only facts from your resume.</p>
+      <div class="ai" id="ai">
+        <div class="row">
+          <div><label class="f" for="prov">Provider</label>
+            <select id="prov"><option value="gemini">Gemini (free tier)</option><option value="claude">Anthropic Claude</option></select></div>
+          <div><label class="f" for="model">Model</label><input type="text" id="model"></div>
+        </div>
+        <label class="f" for="key">API key</label>
+        <input type="password" id="key" placeholder="Paste your API key" autocomplete="off">
+        <label class="ck" style="margin-top:8px"><input type="checkbox" id="remember"> Remember key on this device</label>
+        <p class="hint" id="key-hint"></p>
+      </div>
+      <div class="act">
+        <button class="btn pri" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg>Tailor my resume</button>
+        <button class="btn sec" id="reset" title="Back to the master resume">Reset</button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="results" hidden>
+      <h2><span class="step">3</span>Match report</h2>
+      <div class="score"><div class="ring" id="ring"><b id="pct">0%</b></div>
+        <div><b id="score-t">Keyword match</b><p class="hint" style="margin:2px 0 0" id="score-s"></p></div></div>
+      <label class="f">Found in your resume</label>
+      <div class="chips" id="hit"></div>
+      <label class="f">Missing from your resume</label>
+      <div class="chips" id="miss"></div>
+      <p class="hint">Click a missing keyword only if you really have that skill. It's added to your skills section.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">4</span>Look &amp; layout</h2>
+      <p class="hint" style="margin-top:0">Pick a template from the gallery above the resume. Every template is a single column of real text, so ATS systems read it cleanly.</p>
+      <label class="f">Accent colour</label>
+      <div class="sw" id="sw"></div>
+      <label class="f" for="nb">Bullets per role: <span id="nbv">3</span></label>
+      <input type="range" id="nb" min="1" max="5" value="3" style="width:100%;accent-color:var(--org)">
+      <label class="f" for="np">Projects shown: <span id="npv">3</span></label>
+      <input type="range" id="np" min="0" max="4" value="3" style="width:100%;accent-color:var(--org)">
+      <label class="f">Sections</label>
+      <div class="opts" id="secs"></div>
+      <label class="ck" style="margin-top:10px"><input type="checkbox" id="hl" checked> Highlight JD keywords on screen</label>
+    </section>
+  </aside>
+
+  <section class="stage">
+    <div class="bar">
+      <span class="pill" id="pages">1 page</span>
+      <span class="pill">Click any text on the resume to edit it</span>
+      <button class="btn pri" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Download PDF</button>
+    </div>
+    <div class="gallery" id="gallery" role="radiogroup" aria-label="Resume template"></div>
+    <div class="zoom" id="zoom"><article class="page modern" id="page" aria-label="Resume preview"></article></div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="tailor.js"></script>
+</body>
+</html>
