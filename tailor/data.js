@@ -7,7 +7,7 @@ window.RESUME = {
     email: "visist.tallam@gmail.com",
     linkedin: "linkedin.com/in/visist-tallam",
     github: "github.com/21f2001553",
-    portfolio: "21f2001553.github.io/portfolio",
+    portfolio: "visist-t.github.io",
     location: "Hyderabad, India"
   },
   summary: "AI and Data Engineer who turns messy PDFs, websites and business documents into clean, validated data with Python pipelines, NLP/NER models, OCR and LayoutLM document intelligence and LLM automation. Full-time team lead training 17+ interns. IIT Madras BS in Data Science, 2 IEEE publications, Google ML Bootcamp India alumnus, 7 AI and cloud certifications.",
