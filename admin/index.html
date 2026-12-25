@@ -286,7 +286,7 @@ function renderText() {
 /* ---------- overview ---------- */
 async function renderOverview() {
   const p = $('#p-overview');
-  const gc = JSON.parse(localStorage.getItem('vt-admin-gc') || '{}');
+  const gc = Object.assign({code: 'visist-tallam'}, JSON.parse(localStorage.getItem('vt-admin-gc') || '{}'));
   p.innerHTML = `<h2>Overview</h2><p class="muted">Your portfolio at a glance. Saved changes go live on <a href="../" target="_blank" rel="noopener" style="color:var(--sky)">visist-t.github.io</a> about a minute after you save.</p>
     <div class="grid3" id="stats">${['Visits (30 days)', 'Resume downloads (30 days)', 'Visits today'].map(n => `<div class="card stat"><b>–</b><span>${n}</span></div>`).join('')}</div>
     <div class="card row" style="justify-content:space-between"><div><b>“Open to work” badge</b><br><span class="muted">Shown at the top of your portfolio. Turn it off once you join a new role. Change its wording under Text &amp; roles (key <code>otw</code>).</span></div><label class="chk" style="margin:0"><input type="checkbox" id="otwtoggle" ${content.openToWork === false ? '' : 'checked'}> Show badge</label></div>
@@ -313,12 +313,12 @@ async function renderOverview() {
 
 /* ---------- stats settings ---------- */
 function renderSettings() {
-  const gc = JSON.parse(localStorage.getItem('vt-admin-gc') || '{}');
+  const gc = Object.assign({code: 'visist-tallam'}, JSON.parse(localStorage.getItem('vt-admin-gc') || '{}'));
   $('#p-settings').innerHTML = `<h2>Visitor stats</h2><p class="muted">Counts visits and resume downloads with GoatCounter, a free and private counter. Visitors see nothing and need no login.</p>
     <div class="card"><ol class="muted" style="margin:0 0 6px;padding-left:20px">
-      <li>Create a free account at <a style="color:var(--sky)" href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">goatcounter.com</a> with the code <code>visist-t</code> (the site already sends visits to <code>visist-t.goatcounter.com</code>).</li>
+      <li>Create a free account at <a style="color:var(--sky)" href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">goatcounter.com</a> with the code <code>visist-tallam</code> (the site already sends visits to <code>visist-tallam.goatcounter.com</code>).</li>
       <li>To show numbers here, create an API key there under <b>Settings → API</b> with "Read statistics" and paste it below. It stays on this device only.</li></ol>
-      ${inp('GoatCounter code', 'gc.code', gc.code || 'visist-t')}${inp('API key (optional, read only)', 'gc.key', gc.key || '')}
+      ${inp('GoatCounter code', 'gc.code', gc.code || 'visist-tallam')}${inp('API key (optional, read only)', 'gc.key', gc.key || '')}
       <div class="row" style="margin-top:12px"><button class="btn pri sm" id="gcsave">Save on this device</button></div></div>`;
   $('#gcsave').onclick = () => {
     const v = {code: document.querySelector('[data-k="gc.code"]').value.trim(), key: document.querySelector('[data-k="gc.key"]').value.trim()};
