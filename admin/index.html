@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<title>Portfolio admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#070f1c;--bg2:#0b1626;--card:#0f1f33;--line:#1f3a58;--ink:#e9f1fa;--mute:#93a9bf;--org:#ff7a1a;--orgd:#ff9a4d;--sky:#7fcaf2;--ok:#3ddc97;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;margin:0;font-weight:600}
+button,input,textarea,select{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:#2f5679}
+.btn.pri{background:var(--org);border-color:var(--org);color:#1a0d00}
+.btn.sm{height:32px;padding:0 11px;font-size:13.5px;border-radius:9px}
+.btn.ghost{background:transparent}
+.btn.del{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+input[type=text],input[type=password],input[type=url],textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--sky)}
+textarea{resize:vertical;min-height:42px}
+label.f{display:block;font-size:12.5px;color:var(--mute);margin:10px 0 5px;font-weight:500}
+.muted{color:var(--mute)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* sign in */
+#signin{min-height:100vh;display:grid;place-items:center;padding:24px}
+.box{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.box h1{font-size:28px}
+.box ol{padding-left:20px;color:var(--mute);margin:14px 0}
+.box ol li{margin:4px 0}
+.box a{color:var(--sky)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:8px}
+/* app */
+#app{display:none}
+header.top{position:sticky;top:0;z-index:10;background:rgba(7,15,28,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px Outfit}
+.logo i{width:34px;height:34px;border-radius:10px;background:#0b1726;border:1px solid #21405f;display:grid;place-items:center;font:700 13px Outfit;font-style:normal}
+.dirty{font-size:13px;color:var(--orgd);margin-left:auto}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;padding-top:28px;padding-bottom:120px}
+.layout>*{min-width:0}
+@media(max-width:560px){header.top .logo{font-size:15px}#viewsite{display:none}#savestate{display:none}.save .btn{height:38px;padding:0 12px;font-size:14px}}
+nav.side{position:sticky;top:88px;align-self:start;display:flex;flex-direction:column;gap:4px}
+nav.side button{all:unset;cursor:pointer;padding:9px 12px;border-radius:10px;color:var(--mute);font-weight:500}
+nav.side button.on,nav.side button:hover{background:var(--card);color:var(--ink)}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}nav.side{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px}nav.side button{white-space:nowrap;border:1px solid var(--line)}}
+section.pane{display:none}section.pane.on{display:block}
+.pane>h2{font-size:26px;margin-bottom:6px}
+.pane>p.muted{margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.stat b{display:block;font:700 34px/1.1 Outfit}
+.stat span{color:var(--mute);font-size:13.5px}
+.item{position:relative}
+.item .tools{display:flex;gap:6px;justify-content:flex-end;margin-bottom:-4px}
+.tk{font:500 12px ui-monospace,Menlo,monospace;color:#6d8aa8}
+.grp{font:600 13px Outfit;letter-spacing:.06em;text-transform:uppercase;color:var(--orgd);margin:22px 0 8px}
+.txt{display:grid;grid-template-columns:160px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid #16304b}
+.txt:first-of-type{border-top:0}
+.txt.ch textarea{border-color:var(--orgd)}
+@media(max-width:700px){.txt{grid-template-columns:minmax(0,1fr)}}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.file{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.file img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#081220}
+.file div{padding:8px 10px;font-size:12.5px;word-break:break-all}
+.file .btn{margin:0 10px 10px}
+.save{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(7,15,28,.95);border-top:1px solid var(--line)}
+.save .wrap{display:flex;align-items:center;gap:12px;height:68px}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:#13263d;border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:20;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.chk{display:inline-flex;gap:8px;align-items:center;color:var(--mute);font-size:14px;margin-top:10px}
+code{background:#0b1626;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+</style>
+</head>
+<body>
+
+<div id="signin">
+  <div class="box">
+    <div class="logo" style="margin-bottom:18px"><i>VT</i>Portfolio admin</div>
+    <h1>Sign in</h1>
+    <p class="muted">Only you can edit the portfolio. Sign in with a GitHub key that can write to your site's repository. Visitors never see this page.</p>
+    <label class="f" for="tok">GitHub key</label>
+    <input type="password" id="tok" placeholder="github_pat_…" autocomplete="off">
+    <label class="chk"><input type="checkbox" id="remember" checked> Keep me signed in on this device</label>
+    <div class="row" style="margin-top:16px"><button class="btn pri" id="go">Sign in</button><span class="muted" id="sistate"></span></div>
+    <div class="err" id="sierr"></div>
+    <details style="margin-top:10px"><summary class="muted" style="cursor:pointer">How do I get a key? (one time, 2 minutes)</summary>
+      <ol>
+        <li>Signed in as <b>visist-t</b>, open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
+        <li>Name it "Portfolio admin" and pick an expiry (for example 1 year).</li>
+        <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> → <code>visist-t.github.io</code>.</li>
+        <li>Under <b>Permissions → Repository</b>, set <b>Contents</b> to <b>Read and write</b>.</li>
+        <li>Click <b>Generate token</b>, copy it and paste it above. Keep it private, like a password.</li>
+      </ol>
+    </details>
+  </div>
+</div>
+
+<div id="app">
+  <header class="top"><div class="wrap">
+    <div class="logo"><i>VT</i>Portfolio admin</div>
+    <span class="dirty" id="dirty"></span>
+    <a class="btn sm ghost" id="viewsite" href="../" target="_blank" rel="noopener">View site ↗</a>
+    <button class="btn sm ghost" id="signout">Sign out</button>
+  </div></header>
+  <div class="wrap layout">
+    <nav class="side" id="side"></nav>
+    <main id="panes"></main>
+  </div>
+  <div class="save"><div class="wrap">
+    <span class="muted" id="savestate">All changes saved</span>
+    <span style="margin-left:auto"></span>
+    <button class="btn" id="revert" disabled>Discard changes</button>
+    <button class="btn pri" id="savebtn" disabled>Save &amp; publish</button>
+  </div></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(() => {
+const REPO = {owner: 'visist-t', repo: 'visist-t.github.io', branch: 'main'};
+const API = `https://api.github.com/repos/${REPO.owner}/${REPO.repo}`;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast = (m, ms = 3200) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), ms); };
+const b64enc = str => btoa(String.fromCharCode(...new TextEncoder().encode(str)));
+const b64dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, '')), c => c.charCodeAt(0)));
+const blobB64 = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+
+let TOKEN = localStorage.getItem('vt-admin-token') || sessionStorage.getItem('vt-admin-token') || '';
+let content = null, saved = '', sha = null, defaults = {};
+
+async function gh(path, opts = {}) {
+  const r = await fetch(path.startsWith('http') ? path : API + path, {
+    ...opts,
+    headers: {Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {})}
+  });
+  if (!r.ok) { const e = new Error((await r.json().catch(() => ({}))).message || r.statusText); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+
+/* ---------- sign in ---------- */
+async function signIn() {
+  $('#sierr').textContent = ''; $('#sistate').textContent = 'Checking…';
+  try {
+    const repo = await gh('');
+    if (!repo.permissions || !repo.permissions.push) throw new Error('This key can read the repository but cannot save to it. Give it "Contents: Read and write".');
+    await load();
+    $('#signin').style.display = 'none'; $('#app').style.display = 'block';
+  } catch (e) {
+    $('#sistate').textContent = '';
+    $('#sierr').textContent = e.status === 401 ? 'That key was not accepted. Check it and try again.' : e.status === 404 ? 'This key cannot see the visist-t.github.io repository.' : e.message;
+    if (e.status === 401) forget();
+  }
+}
+function forget() { TOKEN = ''; localStorage.removeItem('vt-admin-token'); sessionStorage.removeItem('vt-admin-token'); }
+$('#go').onclick = () => {
+  TOKEN = $('#tok').value.trim(); if (!TOKEN) return;
+  forget(); TOKEN = $('#tok').value.trim();
+  ($('#remember').checked ? localStorage : sessionStorage).setItem('vt-admin-token', TOKEN);
+  signIn();
+};
+$('#tok').addEventListener('keydown', e => { if (e.key === 'Enter') $('#go').click(); });
+$('#signout').onclick = () => { forget(); location.reload(); };
+
+/* ---------- load ---------- */
+async function load() {
+  const f = await gh('/contents/content.json?ref=' + REPO.branch);
+  sha = f.sha; content = JSON.parse(b64dec(f.content)); saved = JSON.stringify(content);
+  content.text = content.text || {};
+  // default English texts from the live page
+  try {
+    const html = await (await fetch('../index.html', {cache: 'no-cache'})).text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('[data-i]').forEach(el => {
+      const k = el.dataset.i; if (k in defaults || el.children.length) return;
+      const sec = el.closest('section,header,footer,#intro');
+      defaults[k] = {text: el.textContent.trim(), sec: sec ? (sec.id || sec.tagName.toLowerCase()) : 'page'};
+    });
+  } catch (e) {}
+  build();
+}
+
+/* ---------- editors ---------- */
+const PANES = [
+  ['overview', 'Overview'], ['text', 'Text & roles'], ['jobs', 'Experience'], ['years', 'Timeline'],
+  ['posts', 'LinkedIn posts'], ['gallery', 'Photo gallery'], ['ach', 'Achievements'], ['certs', 'Certifications'],
+  ['skills', 'Skills'], ['files', 'Resumes & images'], ['settings', 'Visitor stats']
+];
+const SEC_NAMES = {intro: 'Intro', header: 'Top bar', top: 'Hero', hero: 'Hero', about: 'About', experience: 'Experience', projects: 'Projects', journey: 'Journey', beyond: 'Beyond work', skills: 'Skills & achievements', resumes: 'Resumes', contact: 'Contact', footer: 'Footer', page: 'Other'};
+
+function build() {
+  $('#side').innerHTML = PANES.map(([id, n], i) => `<button data-p="${id}" class="${i ? '' : 'on'}">${n}</button>`).join('');
+  $('#panes').innerHTML = PANES.map(([id, n], i) => `<section class="pane${i ? '' : ' on'}" id="p-${id}"></section>`).join('');
+  $('#side').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#side button,.pane').forEach(x => x.classList.remove('on')); b.classList.add('on'); $('#p-' + b.dataset.p).classList.add('on'); if (b.dataset.p === 'files') renderFiles(); if (b.dataset.p === 'overview') renderOverview(); };
+  renderOverview(); renderText(); renderAll(); renderSettings();
+}
+function renderAll() {
+  listPane('jobs', 'Experience', 'Each role on your timeline. Bullets: one per line. Changing this switches the Experience section to English for every language.', content.jobs, () => ({co: '', role: '', when: '', where: '', b: ['']}), (j, i) => `
+    <div class="grid2"><div>${inp('Company', `jobs.${i}.co`, j.co)}</div><div>${inp('Role', `jobs.${i}.role`, j.role)}</div>
+    <div>${inp('Dates', `jobs.${i}.when`, j.when)}</div><div>${inp('Location', `jobs.${i}.where`, j.where)}</div></div>
+    ${area('Bullets (one per line)', `jobs.${i}.b`, (j.b || []).join('\n'), 4)}
+    <label class="chk"><input type="checkbox" data-k="jobs.${i}.now" ${j.now ? 'checked' : ''}> Current role (highlighted)</label>`);
+  listPane('years', 'Timeline', 'The year-by-year journey. One item per line; start a line with * to highlight it.', content.years, () => [String(new Date().getFullYear()), [['']]], (y, i) => `
+    ${inp('Year', `years.${i}.0`, y[0])}${area('Items (one per line, * = highlight)', `years.${i}.1`, (y[1] || []).map(t => (t[1] ? '* ' : '') + t[0]).join('\n'), 4)}`);
+  listPane('posts', 'LinkedIn posts', 'Cards in the Journey section. Image is a path such as img/g/geo-team.webp (upload under Resumes & images).', content.posts, () => ['', '', '', '', '', null], (p, i) => `
+    ${inp('Title', `posts.${i}.0`, p[0])}${area('Text', `posts.${i}.1`, p[1], 3)}
+    <div class="grid2"><div>${inp('Footer (e.g. 3,042 impressions)', `posts.${i}.2`, p[2])}</div><div>${inp('Image path (optional)', `posts.${i}.3`, p[3] || '')}</div></div>
+    ${inp('Image description', `posts.${i}.4`, p[4] || '')}`);
+  listPane('gallery', 'Photo gallery', '"Moments from the journey". File is a name inside img/g/. The first photo is shown large.', content.gallery, () => ['', ''], (g, i) => `
+    <div class="grid2"><div>${inp('File name', `gallery.${i}.0`, g[0])}</div><div>${inp('Caption', `gallery.${i}.1`, g[1])}</div></div>`);
+  listPane('ach', 'Achievements', 'Short badge and one line each.', content.ach, () => ['', ''], (a, i) => `
+    <div class="grid2"><div>${inp('Badge', `ach.${i}.0`, a[0])}</div><div>${inp('Text', `ach.${i}.1`, a[1])}</div></div>`);
+  listPane('certs', 'Certifications', 'Short code and full name.', content.certs, () => ['', ''], (a, i) => `
+    <div class="grid2"><div>${inp('Code', `certs.${i}.0`, a[0])}</div><div>${inp('Name', `certs.${i}.1`, a[1])}</div></div>`);
+  listPane('skills', 'Skills', 'Skill groups and chips (comma separated). Changing this switches group names to English for every language.', content.skills, () => ['', []], (s, i) => `
+    ${inp('Group', `skills.${i}.0`, s[0])}${area('Skills (comma separated)', `skills.${i}.1`, (s[1] || []).join(', '), 2)}`,
+    `<div class="card">${area('Scrolling ticker under the hero (comma separated)', 'marquee', (content.marquee || []).join(', '), 2)}</div>`);
+}
+const inp = (l, k, v) => `<label class="f">${esc(l)}</label><input type="text" data-k="${k}" value="${esc(v)}">`;
+const area = (l, k, v, r = 2) => `<label class="f">${esc(l)}</label><textarea rows="${r}" data-k="${k}">${esc(v)}</textarea>`;
+
+function listPane(id, title, help, arr, blank, row, extra = '') {
+  content[id] = arr || [];
+  const p = $('#p-' + id);
+  p.innerHTML = `<h2>${title}</h2><p class="muted">${help}</p>${extra}` +
+    content[id].map((x, i) => `<div class="card item"><div class="tools">
+      <button class="btn sm ghost" data-mv="${id}:${i}:-1" ${i ? '' : 'disabled'}>↑</button>
+      <button class="btn sm ghost" data-mv="${id}:${i}:1" ${i < content[id].length - 1 ? '' : 'disabled'}>↓</button>
+      <button class="btn sm ghost del" data-rm="${id}:${i}">Remove</button></div>${row(x, i)}</div>`).join('') +
+    `<button class="btn" data-add="${id}">+ Add</button>`;
+  p.onclick = e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.add) { content[id].push(blank()); }
+    else if (t.dataset.rm) { if (!confirmRemove()) return; content[id].splice(+t.dataset.rm.split(':')[1], 1); }
+    else if (t.dataset.mv) { const [, i, d] = t.dataset.mv.split(':').map((v, n) => n ? +v : v); const a = content[id]; [a[i], a[i + d]] = [a[i + d], a[i]]; }
+    else return;
+    flag(id); renderAll(); markDirty();
+  };
+}
+function confirmRemove() { return true; }
+function flag(id) { if (id === 'jobs') content.jobsEdited = true; if (id === 'skills') content.skillsEdited = true; }
+
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.k; if (!k) return;
+  setPath(k, e.target.type === 'checkbox' ? e.target.checked : e.target.value);
+  flag(k.split('.')[0]); markDirty();
+});
+document.addEventListener('change', e => { if (e.target.type === 'checkbox' && e.target.dataset.k) { setPath(e.target.dataset.k, e.target.checked); flag(e.target.dataset.k.split('.')[0]); markDirty(); } });
+
+function setPath(k, v) {
+  const parts = k.split('.');
+  if (k === 'marquee') { content.marquee = v.split(',').map(s => s.trim()).filter(Boolean); return; }
+  const [list, i, f] = parts;
+  if (list === 'text') { const key = parts.slice(1).join('.'); if (v.trim() && v.trim() !== (defaults[key] || {}).text) content.text[key] = v; else delete content.text[key]; return; }
+  const item = content[list][+i];
+  if (list === 'jobs') { if (f === 'b') item.b = v.split('\n').map(s => s.trim()).filter(Boolean); else if (f === 'now') { if (v) item.now = true; else delete item.now; } else item[f] = v; return; }
+  if (list === 'years' && f === '1') { item[1] = v.split('\n').map(s => s.trim()).filter(Boolean).map(s => s.startsWith('*') ? [s.replace(/^\*\s*/, ''), 1] : [s]); return; }
+  if (list === 'skills' && f === '1') { item[1] = v.split(',').map(s => s.trim()).filter(Boolean); return; }
+  if (list === 'posts' && (f === '3' || f === '4')) { item[+f] = v.trim() || (f === '3' ? null : ''); return; }
+  item[+f] = v;
+}
+
+/* ---------- text pane ---------- */
+function renderText() {
+  const groups = {};
+  for (const [k, d] of Object.entries(defaults)) (groups[d.sec] = groups[d.sec] || []).push(k);
+  const p = $('#p-text');
+  p.innerHTML = `<h2>Text &amp; roles</h2><p class="muted">Every sentence on the page, grouped by section. Type a new version to replace it; clear the box to go back to the original. Edits show in English; other languages keep their translation.</p>
+    <input type="text" id="tsearch" placeholder="Search text…" style="margin-bottom:12px">` +
+    Object.entries(groups).map(([sec, keys]) => `<div class="tg"><div class="grp">${esc(SEC_NAMES[sec] || sec)}</div><div class="card">` +
+      keys.map(k => { const d = defaults[k].text, v = content.text[k]; return `<div class="txt${v ? ' ch' : ''}" data-s="${esc((d + ' ' + (v || '') + ' ' + k).toLowerCase())}"><div class="tk">${esc(k)}</div><textarea rows="${d.length > 90 ? 3 : 1}" data-k="text.${esc(k)}" placeholder="${esc(d)}">${esc(v || d)}</textarea></div>`; }).join('') +
+      `</div></div>`).join('');
+  $('#tsearch').oninput = e => { const q = e.target.value.toLowerCase(); p.querySelectorAll('.txt').forEach(r => r.style.display = r.dataset.s.includes(q) ? '' : 'none'); p.querySelectorAll('.tg').forEach(g => g.style.display = [...g.querySelectorAll('.txt')].some(r => r.style.display !== 'none') ? '' : 'none'); };
+  p.addEventListener('input', e => { const r = e.target.closest('.txt'); if (r) r.classList.toggle('ch', e.target.value.trim() !== (defaults[e.target.dataset.k.slice(5)] || {}).text); });
+}
+
+/* ---------- overview ---------- */
+async function renderOverview() {
+  const p = $('#p-overview');
+  const gc = JSON.parse(localStorage.getItem('vt-admin-gc') || '{}');
+  p.innerHTML = `<h2>Overview</h2><p class="muted">Your portfolio at a glance. Saved changes go live on <a href="../" target="_blank" rel="noopener" style="color:var(--sky)">visist-t.github.io</a> about a minute after you save.</p>
+    <div class="grid3" id="stats">${['Visits (30 days)', 'Resume downloads (30 days)', 'Visits today'].map(n => `<div class="card stat"><b>–</b><span>${n}</span></div>`).join('')}</div>
+    <div class="card" id="gcnote"></div>
+    <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Recent changes</h3><div id="commits" class="muted">Loading…</div></div>`;
+  gh('/commits?per_page=6&sha=' + REPO.branch).then(cs => {
+    $('#commits').innerHTML = cs.map(c => `<div style="padding:6px 0;border-top:1px solid #16304b"><span style="color:var(--ink)">${esc(c.commit.message.split('\n')[0])}</span><br><span class="tk">${new Date(c.commit.author.date).toLocaleString()}</span></div>`).join('');
+  }).catch(() => { $('#commits').textContent = 'Could not load.'; });
+  if (!gc.code) { $('#gcnote').innerHTML = `<b>Visitor stats are not connected yet.</b> <span class="muted">Open the “Visitor stats” tab to connect your free counter. Past visits were never recorded, so counting starts from the day it is connected.</span>`; return; }
+  $('#gcnote').innerHTML = `<span class="muted">Full stats, countries and referrers: </span><a style="color:var(--sky)" href="https://${esc(gc.code)}.goatcounter.com" target="_blank" rel="noopener">${esc(gc.code)}.goatcounter.com ↗</a>`;
+  if (!gc.key) return;
+  try {
+    const day = d => d.toISOString().slice(0, 10), now = new Date(), from = new Date(now - 29 * 864e5);
+    const q = async (path) => (await fetch(`https://${gc.code}.goatcounter.com/api/v0${path}`, {headers: {Authorization: 'Bearer ' + gc.key}})).json();
+    const tot = await q(`/stats/total?start=${day(from)}&end=${day(now)}`);
+    const today = await q(`/stats/total?start=${day(now)}&end=${day(now)}`);
+    const hits = await q(`/stats/hits?start=${day(from)}&end=${day(now)}&limit=100`);
+    const dl = (hits.hits || []).filter(h => /^resume-/.test(h.path)).reduce((s, h) => s + (h.count || 0), 0);
+    const v = [tot.total, dl, today.total];
+    document.querySelectorAll('#stats b').forEach((b, i) => b.textContent = (v[i] ?? '–').toLocaleString());
+  } catch (e) { $('#gcnote').innerHTML += `<div class="err">Could not read stats (${esc(e.message)}). The dashboard link still works.</div>`; }
+}
+
+/* ---------- stats settings ---------- */
+function renderSettings() {
+  const gc = JSON.parse(localStorage.getItem('vt-admin-gc') || '{}');
+  $('#p-settings').innerHTML = `<h2>Visitor stats</h2><p class="muted">Counts visits and resume downloads with GoatCounter, a free and private counter. Visitors see nothing and need no login.</p>
+    <div class="card"><ol class="muted" style="margin:0 0 6px;padding-left:20px">
+      <li>Create a free account at <a style="color:var(--sky)" href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">goatcounter.com</a> with the code <code>visist-t</code> (the site already sends visits to <code>visist-t.goatcounter.com</code>).</li>
+      <li>To show numbers here, create an API key there under <b>Settings → API</b> with "Read statistics" and paste it below. It stays on this device only.</li></ol>
+      ${inp('GoatCounter code', 'gc.code', gc.code || 'visist-t')}${inp('API key (optional, read only)', 'gc.key', gc.key || '')}
+      <div class="row" style="margin-top:12px"><button class="btn pri sm" id="gcsave">Save on this device</button></div></div>`;
+  $('#gcsave').onclick = () => {
+    const v = {code: document.querySelector('[data-k="gc.code"]').value.trim(), key: document.querySelector('[data-k="gc.key"]').value.trim()};
+    localStorage.setItem('vt-admin-gc', JSON.stringify(v)); toast('Saved on this device'); renderOverview();
+  };
+}
+
+/* ---------- files ---------- */
+const RESUMES = [['resumes/Visist_Tallam_Resume_AI_Data.pdf', 'AI Data Engineer'], ['resumes/Visist_Tallam_Resume_Forward_Deployed.pdf', 'Forward Deployed (FDE)'], ['resumes/Visist_Tallam_Resume_Full_Stack.pdf', 'Full Stack Developer']];
+async function renderFiles() {
+  const p = $('#p-files');
+  p.innerHTML = `<h2>Resumes &amp; images</h2><p class="muted">Replacing a file publishes it straight away (no Save needed). It shows on the site in about a minute.</p>
+    <div class="grp">Resumes</div><div class="card">${RESUMES.map(([path, n]) => `<div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid #16304b"><div><b>${n}</b><br><a class="tk" href="../${path}" target="_blank" rel="noopener">${path}</a></div><label class="btn sm">Replace PDF<input type="file" accept="application/pdf" hidden data-up="${path}"></label></div>`).join('')}</div>
+    <div class="grp">Images</div><p class="muted" style="margin-top:0">New photos are resized to 1600px and saved as WebP under the same name, so every place that uses them updates. Use “Add photo” for a new gallery or post image, then put its name in the Photo gallery or LinkedIn posts tab.</p>
+    <label class="btn" style="margin-bottom:12px">+ Add photo<input type="file" accept="image/*" hidden data-new="img/g/"></label>
+    <div class="files" id="imgs"><span class="muted">Loading…</span></div>`;
+  try {
+    const lists = await Promise.all(['img', 'img/g'].map(d => gh(`/contents/${d}?ref=${REPO.branch}`)));
+    const files = lists.flat().filter(f => f.type === 'file' && /\.(webp|png|jpe?g)$/i.test(f.name));
+    $('#imgs').innerHTML = files.map(f => `<div class="file"><img src="../${f.path}?v=${f.sha.slice(0, 7)}" alt="" loading="lazy"><div>${esc(f.path)}</div><label class="btn sm">Replace<input type="file" accept="image/*" hidden data-up="${f.path}"></label></div>`).join('');
+  } catch (e) { $('#imgs').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  p.onchange = async e => {
+    const inpEl = e.target; const file = inpEl.files && inpEl.files[0]; if (!file) return;
+    let path = inpEl.dataset.up, blob = file;
+    try {
+      if (inpEl.dataset.new) {
+        const name = prompt('File name for the new photo (letters, numbers and dashes):', file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9-]+/g, '-'));
+        if (!name) return; path = inpEl.dataset.new + name.replace(/[^a-z0-9-]+/gi, '-').toLowerCase() + '.webp';
+      }
+      if (/\.pdf$/i.test(path)) { if (file.type !== 'application/pdf') throw new Error('Please choose a PDF file.'); if (file.size > 5e6) throw new Error('That PDF is over 5 MB.'); }
+      else blob = await toWebp(file, /\.webp$/i.test(path) ? 'image/webp' : (/\.png$/i.test(path) ? 'image/png' : 'image/jpeg'));
+      toast('Uploading…', 10000);
+      let old = null; try { old = (await gh(`/contents/${path}?ref=${REPO.branch}`)).sha; } catch (_) {}
+      await gh(`/contents/${path}`, {method: 'PUT', body: JSON.stringify({message: `Replace ${path} from admin`, content: await blobB64(blob), branch: REPO.branch, ...(old ? {sha: old} : {})})});
+      toast(`Published ${path}. Live in about a minute.`); renderFiles();
+    } catch (err) { toast('Upload failed: ' + err.message, 6000); }
+  };
+}
+function toWebp(file, type) {
+  return new Promise((res, rej) => {
+    const img = new Image(); img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => b ? res(b) : rej(new Error('Could not convert the image.')), type, 0.85);
+    }; img.onerror = () => rej(new Error('That file is not an image.')); img.src = URL.createObjectURL(file);
+  });
+}
+
+/* ---------- save ---------- */
+function markDirty() {
+  const d = JSON.stringify(content) !== saved;
+  $('#savebtn').disabled = $('#revert').disabled = !d;
+  $('#savestate').textContent = d ? 'You have unsaved changes' : 'All changes saved';
+  $('#dirty').textContent = d ? '● Unsaved changes' : '';
+}
+$('#revert').onclick = () => { content = JSON.parse(saved); content.text = content.text || {}; renderText(); renderAll(); markDirty(); };
+$('#savebtn').onclick = async () => {
+  $('#savebtn').disabled = true; $('#savestate').textContent = 'Publishing…';
+  try {
+    const body = JSON.stringify(content, null, 2) + '\n';
+    const r = await gh('/contents/content.json', {method: 'PUT', body: JSON.stringify({message: 'Update portfolio content from admin', content: b64enc(body), sha, branch: REPO.branch})});
+    sha = r.content.sha; saved = JSON.stringify(content); markDirty();
+    toast('Published. Your site updates in about a minute.');
+  } catch (e) {
+    $('#savebtn').disabled = false; $('#savestate').textContent = 'Not saved';
+    toast(e.status === 409 ? 'The file changed somewhere else. Reload the page and try again.' : 'Save failed: ' + e.message, 6000);
+  }
+};
+window.addEventListener('beforeunload', e => { if (content && JSON.stringify(content) !== saved) { e.preventDefault(); e.returnValue = ''; } });
+
+if (TOKEN) signIn();
+})();
+</script>
+</body>
+</html>

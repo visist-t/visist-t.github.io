@@ -7,13 +7,14 @@ const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 root.classList.add('js');
 
-/* ---------- static content ---------- */
-const CERTS = [["CCAF","Anthropic Claude Certified Architect, Foundations"],["AI-102","Microsoft Azure AI Engineer Associate"],["DP-100","Microsoft Azure Data Scientist Associate"],["AI-900","Microsoft Azure AI Fundamentals"],["AZ-900","Microsoft Azure Fundamentals"],["TF","TensorFlow Developer Certificate"],["DL","Deep Learning Specialization, Coursera"]];
-const ACH = [["Google","Selected for Google ML Bootcamp India"],["IEEE","Conference author, 2 publications"],["AWS","AWS Machine Learning Scholar"],["JEE","JEE Main 96+ percentile, JEE Advanced rank ~3,000"],["Fabric","Microsoft Fabric Hackathon 2026, Special Mention"],["WISER","Phase 2, Amaravati Quantum Valley program"],["Fencing","State-level bronze medalist"]];
+/* ---------- static content (overridable from content.json) ---------- */
+const C = window.CONTENT || {};
+const CERTS = C.certs || [["CCAF","Anthropic Claude Certified Architect, Foundations"],["AI-102","Microsoft Azure AI Engineer Associate"],["DP-100","Microsoft Azure Data Scientist Associate"],["AI-900","Microsoft Azure AI Fundamentals"],["AZ-900","Microsoft Azure Fundamentals"],["TF","TensorFlow Developer Certificate"],["DL","Deep Learning Specialization, Coursera"]];
+const ACH = C.ach || [["Google","Selected for Google ML Bootcamp India"],["IEEE","Conference author, 2 publications"],["AWS","AWS Machine Learning Scholar"],["JEE","JEE Main 96+ percentile, JEE Advanced rank ~3,000"],["Fabric","Microsoft Fabric Hackathon 2026, Special Mention"],["WISER","Phase 2, Amaravati Quantum Valley program"],["Fencing","State-level bronze medalist"]];
 const ICONS = ['<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/>','<path d="M4 6h10l6 6-6 6H4"/><path d="M4 12h12"/>','<path d="M5 12l4 4 10-10"/>','<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>','<rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/>','<path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-1 9z"/>','<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/>'];
 $('#certs').innerHTML = CERTS.map(c => `<div class="ci"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('');
 $('#ach').innerHTML = ACH.map(c => `<div class="ci a"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('');
-const YEARS = [
+const YEARS = C.years || [
   ['2022', [['Google ML Bootcamp India, selected',1],['TensorFlow Developer Certificate',1],['Microsoft Azure Fundamentals (AZ-900)'],['Deep Learning Specialization, Coursera']]],
   ['2023', [['Microsoft Azure AI Fundamentals (AI-900)'],['B.Sc. Computer Science, Yogi Vemana University']]],
   ['2024', [['Microsoft Azure Data Scientist Associate (DP-100)'],['AI Data Engineer intern, MindGraph'],['IIT Madras regional coordinator, AP & Telangana',1]]],
@@ -21,16 +22,16 @@ const YEARS = [
   ['2026', [['Full-time AI Data Engineer & team lead at GeoDisha, training 17+ interns',1],['Microsoft Fabric Hackathon: Special Mention, 30 finalists from 300+ teams',1],['Anthropic Claude Certified Architect, Foundations'],['DevFest Hyderabad: attendee and Logitech-team volunteer'],['Launched Yaad Karo; building AlignIQ',1],['BS Data Science, IIT Madras']]]
 ];
 const P = window.P || '';
-const POSTS = [
-  ['From intern to team lead at GeoDisha','Moved into a full-time role and took ownership: guiding a team of interns on data collection, extraction and intelligence, and turning ideas into execution together.','3,042 impressions',P+'img/g/geo-team.webp','The GeoDisha data team'],
-  ['Microsoft Fabric Hackathon 2026','Team Fabric Innovators used Microsoft Fabric and Ontology for cinema-advertising audience targeting, and earned a Special Mention among 30 finalists from 300+ teams.','2,291 impressions',P+'img/g/fab-team.webp','Team Fabric Innovators'],
-  ['DevFest Hyderabad 2026','Attended and volunteered with the Logitech team at one of India\'s largest developer festivals, with 3,000+ attendees and a Google keynote.','LinkedIn post',P+'img/g/devfest.webp','At DevFest Hyderabad'],
+const POSTS = C.posts || [
+  ['From intern to team lead at GeoDisha','Moved into a full-time role and took ownership: guiding a team of interns on data collection, extraction and intelligence, and turning ideas into execution together.','3,042 impressions','img/g/geo-team.webp','The GeoDisha data team'],
+  ['Microsoft Fabric Hackathon 2026','Team Fabric Innovators used Microsoft Fabric and Ontology for cinema-advertising audience targeting, and earned a Special Mention among 30 finalists from 300+ teams.','2,291 impressions','img/g/fab-team.webp','Team Fabric Innovators'],
+  ['DevFest Hyderabad 2026','Attended and volunteered with the Logitech team at one of India\'s largest developer festivals, with 3,000+ attendees and a Google keynote.','LinkedIn post','img/g/devfest.webp','At DevFest Hyderabad'],
   ['Five years, five certifications','AZ-900 in 2022 to Anthropic\u2019s Claude Certified Architect in 2026: cloud, then ML, then AI engineering, then agentic AI architecture. Also selected for WISER Phase 2 in quantum computing.','508 impressions',null,null,[['2022','AZ-900 Azure Fundamentals'],['2023','AI-900 Azure AI Fundamentals'],['2024','DP-100 Azure Data Scientist'],['2025','AI-102 Azure AI Engineer'],['2026','Claude Certified Architect']]]
 ];
-const GAL = [['geo-lead.webp','Leading the GeoDisha intern team','w'],['geo-desk.webp','Data collection and extraction sprint'],['fab-mentor.webp','Fabric Hackathon with mentors'],['fab-room.webp','Hackathon floor, Microsoft Hyderabad'],['fab-group.webp','30 finalist teams, Fabric Hackathon']];
+const GAL = C.gallery || [['geo-lead.webp','Leading the GeoDisha intern team','w'],['geo-desk.webp','Data collection and extraction sprint'],['fab-mentor.webp','Fabric Hackathon with mentors'],['fab-room.webp','Hackathon floor, Microsoft Hyderabad'],['fab-group.webp','30 finalist teams, Fabric Hackathon']];
 $('#gal').innerHTML = GAL.map(([f,c,w]) => `<figure class="rv${w?' w':''}"><img src="${P}img/g/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
-$('#posts').innerHTML = POSTS.map(([h,p,n,im,alt,st]) => `<article class="post card tilt rv">${im?`<img src="${im}" alt="${esc(alt)}" loading="lazy">`:''}<div class="m"><i>in</i>LinkedIn post</div><h3>${esc(h)}</h3><p>${esc(p)}</p>${st?`<div class="st">${st.map(([y,t])=>`<div><b>${y}</b>${esc(t)}</div>`).join('')}</div>`:''}<span class="n">${esc(n)}</span></article>`).join('');
-const mqItems = ["Python","SQL","PostgreSQL","ETL","Data pipelines","spaCy","scikit-learn","TensorFlow","LayoutLM","Hugging Face","OCR","NLP","LLMs","FastAPI","Flask","Next.js","Azure","Docker","Git","Grafana"];
+$('#posts').innerHTML = POSTS.map(([h,p,n,im,alt,st]) => `<article class="post card tilt rv">${im?`<img src="${P+im}" alt="${esc(alt)}" loading="lazy">`:''}<div class="m"><i>in</i>LinkedIn post</div><h3>${esc(h)}</h3><p>${esc(p)}</p>${st?`<div class="st">${st.map(([y,t])=>`<div><b>${y}</b>${esc(t)}</div>`).join('')}</div>`:''}<span class="n">${esc(n)}</span></article>`).join('');
+const mqItems = C.marquee || ["Python","SQL","PostgreSQL","ETL","Data pipelines","spaCy","scikit-learn","TensorFlow","LayoutLM","Hugging Face","OCR","NLP","LLMs","FastAPI","Flask","Next.js","Azure","Docker","Git","Grafana"];
 $('#mq').innerHTML = [...mqItems, ...mqItems].map(s => `<span>${esc(s)}</span>`).join('');
 
 /* ---------- i18n ---------- */
@@ -44,14 +45,14 @@ sel.innerHTML = LANGS.map(l => `<option value="${l[0]}">${esc(l[1])}</option>`).
 function renderJobs(){
   const J = T[lang] && T[lang].jobs;
   $('#tl').innerHTML = '<i class="fill" id="tlf"></i>' + JOBS_EN.map((j,i) => {
-    const t = J && J[i], role = t ? t[0] : j.role, b = t ? t[1] : j.b;
+    const t = !C.jobsEdited && J && J[i], role = t ? t[0] : j.role, b = t ? t[1] : j.b;
     return `<div class="job rv in${j.now?' now':''}"><div><div class="when">${esc(j.when)}</div><div class="co">${esc(j.co)}</div><div class="where">${esc(j.where)}</div></div>
     <div class="jr"><h3>${esc(role)}</h3><ul>${b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
   }).join('');
 }
 function renderSkills(){
-  const G = (T[lang] && T[lang].groups) || SKILLS.map(s=>s[0]);
-  $('#sg').innerHTML = SKILLS.map((s,i) => `<div class="sk rv in"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${ICONS[i]}</svg>${esc(G[i])}</h3><div class="chips">${s[1].map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div></div>`).join('');
+  const G = (!C.skillsEdited && T[lang] && T[lang].groups) || SKILLS.map(s=>s[0]);
+  $('#sg').innerHTML = SKILLS.map((s,i) => `<div class="sk rv in"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${ICONS[i % ICONS.length]}</svg>${esc(G[i])}</h3><div class="chips">${s[1].map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div></div>`).join('');
 }
 const GLY = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789{}[]<>/=+#';
 function scramble(el, text){

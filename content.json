@@ -1,0 +1,378 @@
+{
+  "_about": "Edited from /admin. Text overrides use the English keys of the page; lists replace the built-in ones.",
+  "text": {},
+  "jobs": [
+    {
+      "co": "Geodisha.AI",
+      "when": "Jan 2026 – Present",
+      "where": "Hyderabad",
+      "now": true,
+      "role": "AI Data Engineer & Team Lead",
+      "b": [
+        "Built and maintain scalable pipelines that collect and extract structured data from educational PDFs, websites and government sources.",
+        "Fine-tuned spaCy and scikit-learn classification and NER models for automated extraction and categorization.",
+        "Set up data quality checks across large datasets and lead 20+ interns and validation associates."
+      ]
+    },
+    {
+      "co": "Ominaya Technologies",
+      "when": "Apr 2025 – Jul 2025",
+      "where": "Mysore",
+      "role": "AI Engineer | Full-Stack Developer Intern",
+      "b": [
+        "Built document intelligence with LayoutLM, Hugging Face, OCR and NLP for Bills of Entry, invoices and trade documents.",
+        "Built end-to-end pipelines that turn documents into validated JSON for customs and logistics workflows.",
+        "Designed and integrated REST APIs with FastAPI and Next.js for document automation platforms."
+      ]
+    },
+    {
+      "co": "IIT Madras · Kanha House",
+      "when": "Oct 2024 – Jul 2025",
+      "where": "Hybrid",
+      "role": "Regional Coordinator, Andhra Pradesh & Telangana",
+      "b": [
+        "Led learner engagement and onboarding across Andhra Pradesh and Telangana for the IIT Madras BS program.",
+        "Organized mentorship sessions, networking events and community-building activities."
+      ]
+    },
+    {
+      "co": "MindGraph Technology",
+      "when": "Oct 2024 – Mar 2025",
+      "where": "Hyderabad",
+      "role": "AI Data Engineer Intern",
+      "b": [
+        "Built AI-driven pipelines to classify and extract information from semi-structured business documents.",
+        "Combined document parsing, NLP, regex and NER to improve categorization and data-mapping accuracy."
+      ]
+    },
+    {
+      "co": "Pragyashal",
+      "when": "Sep 2024 – Dec 2025",
+      "where": "Remote",
+      "role": "Core Team Member, Strategy & Operations",
+      "b": [
+        "Drove organizational planning and day-to-day operations as part of the core team.",
+        "Worked with leadership on program execution and community initiatives."
+      ]
+    }
+  ],
+  "skills": [
+    [
+      "Programming & databases",
+      [
+        "Python",
+        "SQL",
+        "PostgreSQL"
+      ]
+    ],
+    [
+      "Data engineering",
+      [
+        "Data pipelines",
+        "ETL",
+        "Data collection",
+        "Data transformation",
+        "Data integration",
+        "Information extraction"
+      ]
+    ],
+    [
+      "Data quality",
+      [
+        "Data cleaning",
+        "Data validation",
+        "Data quality checks",
+        "Data processing"
+      ]
+    ],
+    [
+      "AI / machine learning",
+      [
+        "Machine learning",
+        "NLP",
+        "LLMs",
+        "Generative AI",
+        "spaCy",
+        "scikit-learn",
+        "TensorFlow",
+        "LayoutLM",
+        "Hugging Face",
+        "OCR"
+      ]
+    ],
+    [
+      "Backend & APIs",
+      [
+        "FastAPI",
+        "Flask",
+        "REST APIs",
+        "Next.js"
+      ]
+    ],
+    [
+      "Cloud & tools",
+      [
+        "Azure",
+        "Microsoft Fabric",
+        "Docker",
+        "Git",
+        "Grafana"
+      ]
+    ],
+    [
+      "Quantum computing",
+      [
+        "Qiskit",
+        "qBraid",
+        "PennyLane",
+        "Quantum circuits",
+        "WISER program"
+      ]
+    ]
+  ],
+  "certs": [
+    [
+      "CCAF",
+      "Anthropic Claude Certified Architect, Foundations"
+    ],
+    [
+      "AI-102",
+      "Microsoft Azure AI Engineer Associate"
+    ],
+    [
+      "DP-100",
+      "Microsoft Azure Data Scientist Associate"
+    ],
+    [
+      "AI-900",
+      "Microsoft Azure AI Fundamentals"
+    ],
+    [
+      "AZ-900",
+      "Microsoft Azure Fundamentals"
+    ],
+    [
+      "TF",
+      "TensorFlow Developer Certificate"
+    ],
+    [
+      "DL",
+      "Deep Learning Specialization, Coursera"
+    ]
+  ],
+  "ach": [
+    [
+      "Google",
+      "Selected for Google ML Bootcamp India"
+    ],
+    [
+      "IEEE",
+      "Conference author, 2 publications"
+    ],
+    [
+      "AWS",
+      "AWS Machine Learning Scholar"
+    ],
+    [
+      "JEE",
+      "JEE Main 96+ percentile, JEE Advanced rank ~3,000"
+    ],
+    [
+      "Fabric",
+      "Microsoft Fabric Hackathon 2026, Special Mention"
+    ],
+    [
+      "WISER",
+      "Phase 2, Amaravati Quantum Valley program"
+    ],
+    [
+      "Fencing",
+      "State-level bronze medalist"
+    ]
+  ],
+  "years": [
+    [
+      "2022",
+      [
+        [
+          "Google ML Bootcamp India, selected",
+          1
+        ],
+        [
+          "TensorFlow Developer Certificate",
+          1
+        ],
+        [
+          "Microsoft Azure Fundamentals (AZ-900)"
+        ],
+        [
+          "Deep Learning Specialization, Coursera"
+        ]
+      ]
+    ],
+    [
+      "2023",
+      [
+        [
+          "Microsoft Azure AI Fundamentals (AI-900)"
+        ],
+        [
+          "B.Sc. Computer Science, Yogi Vemana University"
+        ]
+      ]
+    ],
+    [
+      "2024",
+      [
+        [
+          "Microsoft Azure Data Scientist Associate (DP-100)"
+        ],
+        [
+          "AI Data Engineer intern, MindGraph"
+        ],
+        [
+          "IIT Madras regional coordinator, AP & Telangana",
+          1
+        ]
+      ]
+    ],
+    [
+      "2025",
+      [
+        [
+          "Microsoft Azure AI Engineer Associate (AI-102)"
+        ],
+        [
+          "AI Engineer intern, Ominaya: TradeFlow AI"
+        ],
+        [
+          "WISER Amaravati Quantum Valley: one of 3,000 learners picked for Phase 2",
+          1
+        ]
+      ]
+    ],
+    [
+      "2026",
+      [
+        [
+          "Full-time AI Data Engineer & team lead at GeoDisha, training 17+ interns",
+          1
+        ],
+        [
+          "Microsoft Fabric Hackathon: Special Mention, 30 finalists from 300+ teams",
+          1
+        ],
+        [
+          "Anthropic Claude Certified Architect, Foundations"
+        ],
+        [
+          "DevFest Hyderabad: attendee and Logitech-team volunteer"
+        ],
+        [
+          "Launched Yaad Karo; building AlignIQ",
+          1
+        ],
+        [
+          "BS Data Science, IIT Madras"
+        ]
+      ]
+    ]
+  ],
+  "posts": [
+    [
+      "From intern to team lead at GeoDisha",
+      "Moved into a full-time role and took ownership: guiding a team of interns on data collection, extraction and intelligence, and turning ideas into execution together.",
+      "3,042 impressions",
+      "img/g/geo-team.webp",
+      "The GeoDisha data team"
+    ],
+    [
+      "Microsoft Fabric Hackathon 2026",
+      "Team Fabric Innovators used Microsoft Fabric and Ontology for cinema-advertising audience targeting, and earned a Special Mention among 30 finalists from 300+ teams.",
+      "2,291 impressions",
+      "img/g/fab-team.webp",
+      "Team Fabric Innovators"
+    ],
+    [
+      "DevFest Hyderabad 2026",
+      "Attended and volunteered with the Logitech team at one of India's largest developer festivals, with 3,000+ attendees and a Google keynote.",
+      "LinkedIn post",
+      "img/g/devfest.webp",
+      "At DevFest Hyderabad"
+    ],
+    [
+      "Five years, five certifications",
+      "AZ-900 in 2022 to Anthropic’s Claude Certified Architect in 2026: cloud, then ML, then AI engineering, then agentic AI architecture. Also selected for WISER Phase 2 in quantum computing.",
+      "508 impressions",
+      null,
+      null,
+      [
+        [
+          "2022",
+          "AZ-900 Azure Fundamentals"
+        ],
+        [
+          "2023",
+          "AI-900 Azure AI Fundamentals"
+        ],
+        [
+          "2024",
+          "DP-100 Azure Data Scientist"
+        ],
+        [
+          "2025",
+          "AI-102 Azure AI Engineer"
+        ],
+        [
+          "2026",
+          "Claude Certified Architect"
+        ]
+      ]
+    ]
+  ],
+  "gallery": [
+    [
+      "geo-lead.webp",
+      "Leading the GeoDisha intern team",
+      "w"
+    ],
+    [
+      "geo-desk.webp",
+      "Data collection and extraction sprint"
+    ],
+    [
+      "fab-mentor.webp",
+      "Fabric Hackathon with mentors"
+    ],
+    [
+      "fab-room.webp",
+      "Hackathon floor, Microsoft Hyderabad"
+    ],
+    [
+      "fab-group.webp",
+      "30 finalist teams, Fabric Hackathon"
+    ]
+  ],
+  "marquee": [
+    "Python",
+    "SQL",
+    "PostgreSQL",
+    "ETL",
+    "Data pipelines",
+    "spaCy",
+    "scikit-learn",
+    "TensorFlow",
+    "LayoutLM",
+    "Hugging Face",
+    "OCR",
+    "NLP",
+    "LLMs",
+    "FastAPI",
+    "Flask",
+    "Next.js",
+    "Azure",
+    "Docker",
+    "Git",
+    "Grafana"
+  ]
+}
