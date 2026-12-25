@@ -289,8 +289,10 @@ async function renderOverview() {
   const gc = JSON.parse(localStorage.getItem('vt-admin-gc') || '{}');
   p.innerHTML = `<h2>Overview</h2><p class="muted">Your portfolio at a glance. Saved changes go live on <a href="../" target="_blank" rel="noopener" style="color:var(--sky)">visist-t.github.io</a> about a minute after you save.</p>
     <div class="grid3" id="stats">${['Visits (30 days)', 'Resume downloads (30 days)', 'Visits today'].map(n => `<div class="card stat"><b>–</b><span>${n}</span></div>`).join('')}</div>
+    <div class="card row" style="justify-content:space-between"><div><b>“Open to work” badge</b><br><span class="muted">Shown at the top of your portfolio. Turn it off once you join a new role. Change its wording under Text &amp; roles (key <code>otw</code>).</span></div><label class="chk" style="margin:0"><input type="checkbox" id="otwtoggle" ${content.openToWork === false ? '' : 'checked'}> Show badge</label></div>
     <div class="card" id="gcnote"></div>
     <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Recent changes</h3><div id="commits" class="muted">Loading…</div></div>`;
+  $('#otwtoggle').onchange = e => { content.openToWork = e.target.checked; markDirty(); };
   gh('/commits?per_page=6&sha=' + REPO.branch).then(cs => {
     $('#commits').innerHTML = cs.map(c => `<div style="padding:6px 0;border-top:1px solid #16304b"><span style="color:var(--ink)">${esc(c.commit.message.split('\n')[0])}</span><br><span class="tk">${new Date(c.commit.author.date).toLocaleString()}</span></div>`).join('');
   }).catch(() => { $('#commits').textContent = 'Could not load.'; });

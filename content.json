@@ -374,5 +374,6 @@
     "Docker",
     "Git",
     "Grafana"
-  ]
+  ],
+  "openToWork": true
 }

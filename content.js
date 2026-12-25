@@ -16,6 +16,7 @@
         });
       }
     }
+    if (C.openToWork === false) { const o = document.getElementById('otw'); if (o) o.classList.add('hidden'); }
     const s = document.createElement('script');
     s.src = P + 'app.js';
     document.body.appendChild(s);

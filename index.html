@@ -325,6 +325,12 @@ a.pl{color:inherit;text-decoration:none;display:inline-flex;align-items:center;g
 .rb{white-space:nowrap}
 @media(max-width:900px){.rsw{grid-template-columns:minmax(0,1fr)}.rbs{justify-content:flex-start}}
 @media(max-width:520px){.rbs{flex-direction:column;align-items:stretch}.rb{justify-content:center}}
+.otw{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;padding:7px 14px 7px 12px;border-radius:999px;font:600 14.5px var(--fd);color:light-dark(#0f7a4d,#5ee0a5);background:light-dark(rgba(20,170,100,.1),rgba(61,220,151,.1));border:1px solid light-dark(rgba(20,150,90,.3),rgba(61,220,151,.3))}
+.otw i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:otwp 2.2s ease-out infinite}
+@keyframes otwp{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 55%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+@media(prefers-reduced-motion:reduce){.otw i{animation:none}}
+@media(max-width:420px){.otw{font-size:13px;padding:6px 12px 6px 10px}}
+.otw.hidden{display:none}
 .off{opacity:.55;pointer-events:none}
 </style>
 </head>
@@ -370,6 +376,7 @@ a.pl{color:inherit;text-decoration:none;display:inline-flex;align-items:center;g
 <section class="band hero">
   <div class="wrap hgrid">
     <div>
+      <div class="otw" id="otw"><i></i><span data-i="otw">Open to work · Hyderabad, Bengaluru or remote</span></div>
       <div class="greet"><span class="wave" id="wave">Hello</span><span data-i="hi">I'm</span></div>
       <h1 class="name" id="name">Visist Tallam</h1>
       <div class="role"><span data-i="role1">AI &amp;</span><b data-i="role2">Data Engineer</b></div>
